@@ -51,17 +51,15 @@ The three checks before a model is reached are app attestation, an HMAC signatur
 
 **Consistency is not a uniform property of a system.** Almost all state is multi-region. Paid entitlement deliberately is not: it lives in a single-region authority with one writer and atomic conditional writes, because multi-region last-writer-wins is fine right up until it silently drops a tier change, and a customer losing paid access is a failure you hear about from an angry message rather than from an alert.
 
-**Entitlement is derived state, not a system of record.** The stores hold the truth about who paid. Losing the authority region is therefore a rebuild rather than a failover, and existing access keeps being served from the tables propagation has already written while new tier changes are refused until the region returns. The mechanism exists. A measured recovery time does not, and I do not claim one.
+**Entitlement is derived state, not a system of record.** The stores hold the truth about who paid, so losing the authority region is a rebuild rather than a failover: existing access keeps being served from the tables propagation has already written, while new tier changes are refused until the region returns. The mechanism exists. A measured recovery time does not, and I do not claim one.
 
-**Detection is automated, the response is not.** Drift detection runs on calibration error and per-league accuracy, with a minimum sample size on every alarm so a thin window cannot trigger one. A breached hit-rate floor raises an alarm and the rollback is performed from a runbook. An automated response is designed and staged, and its first stage deliberately holds no write authority, because a system that can revert itself on a signal it may have measured badly can take itself down on a bad week.
+**Detection is automated, the response is not.** Drift detection runs on calibration error and per-league accuracy, with a minimum sample size on every alarm so a thin window cannot trigger one. A breached hit-rate floor raises an alarm and the rollback is performed from a runbook. An automated response is designed and staged, and its first stage deliberately holds no write authority: a system that can revert itself on a signal it may have measured badly can take itself down on a bad week.
 
-**I switched off two features that worked.** They were among the most used in the product and nobody was complaining, but graded against real outcomes they carried measured negative skill. They were not deleted: they sit behind a flag whose documented state is off, with a deterministic calculation over real data as the default instead. Revenue fell the month after and retention went up. The flag remains, so the decision is reversible without a deploy.
+**I switched off two features that worked.** They were among the most used in the product and nobody was complaining, but graded against real outcomes they carried measured negative skill. They were not deleted: they sit behind a flag whose documented state is off, with a deterministic calculation over real data as the default. Revenue fell the month after and retention went up, and the flag remains, so the decision is reversible without a deploy.
 
 **I ignored an alarm, correctly.** A calibration alarm fired off-season on roughly 80 graded events, 10 of them in the high-confidence bucket. Refitting on 10 events teaches a model the shape of a fortnight rather than the shape of the game. Two weeks later, at around 400 events, calibration measured as healthy. Knowing when an evaluation is not yet telling you anything matters as much as knowing what it says.
 
-**The ceiling came before the scaling.** Two hard budget caps sit on the account with alarms attached. They are not forecasts. Setting them first forced the two-tier model routing, the caching rules and the decision about which requests justify a stronger model. A generative product without a ceiling discovers its unit economics in a billing email.
-
-**No machine learning framework.** The learning layer is plain Python. Serverless functions need small memory footprints and fast cold starts, models have to stay interpretable so a wrong result traces to a cause, and at this data scale a transparent model correctable per league beats an opaque one that is hard to debug when a single league drifts.
+**The ceiling came before the scaling, and it decided the architecture.** Two hard budget caps sit on the account with alarms attached. They are not forecasts. Setting them first forced the two-tier model routing, the caching rules and the decision about which requests justify a stronger model, and it is the same instinct that kept the learning layer in plain Python rather than a framework: serverless functions need small memory footprints and fast cold starts, and a transparent model correctable per league beats an opaque one that is hard to debug when a single league drifts. Choosing the cheaper, smaller, inspectable option is a habit rather than a compromise. A generative product without a ceiling discovers its unit economics in a billing email.
 
 ---
 
@@ -108,15 +106,9 @@ A natal chart is a fingerprint. A sun sign, moon, ascendant and a few aspects na
 
 ## Before this
 
-- **Vodafone**, 2025 to 2026. Solution design across initiatives spanning more than twenty engineering and business teams, working through those teams' own architects rather than over them, plus two large projects led directly. One of the technical architects on an internal enterprise AI product, where the identity and access management model for the entire employee base was my part of it.
-- **BlockchainIST Center**, 2021 to 2025. Led a unit of seven engineers across research, consultancy and product, with enterprise clients in banking, insurance and the public sector. The recurring situation was an organisation that had already chosen its technology but had not yet named its problem.
-- **Orion Innovation**, 2020 to 2021. Senior software developer on telecom platforms and customer onboarding.
-- **Tosia Tech**, co-founder and product owner, 2017 to 2020. When funding for the blockchain payments product was withdrawn I ran the change rather than the wind-down, redeploying team, technology and roadmap into mobile products. The business went on to become a studio, raise investment and pass five million users.
-- **Amadeus**, 2017. Backend for customer loyalty systems in aviation technology, where correctness at volume is the entire product.
-- **BBVA Garanti Technology**, 2015 to 2017. CRM and campaign systems at one of Turkey's largest private banks, across 38 million customer records, on the modern and the mainframe stacks at the same time.
-- **Doğan Dağıtım**, 2014 to 2015. Corporate web applications and PL/SQL data processing behind press distribution across all 81 provinces. What the work produced was not a screen. It was which vehicle went where.
+Twelve years across banking, aviation, telecoms and consulting, most of it where being wrong at volume is expensive: 38 million customer records at BBVA Garanti Technology, loyalty backends in aviation at Amadeus, telecom platforms at Orion Innovation. I co-founded Tosia Tech and, when funding for its blockchain payments product was withdrawn, ran the change rather than the wind-down. At BlockchainIST Center I led a unit of seven engineers for three and a half years. Most recently Vodafone, on solution design across initiatives spanning more than twenty engineering and business teams, and as one of the technical architects on an internal enterprise AI product.
 
-BSc in Information Technologies, Kadir Has University, on a full merit scholarship from the national entrance examination result.
+Full history on [LinkedIn](https://www.linkedin.com/in/muratcanumit). BSc in Information Technologies, Kadir Has University, on a full merit scholarship.
 
 ---
 
